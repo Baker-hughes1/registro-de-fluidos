@@ -432,7 +432,8 @@ var STATE = {
     prop: 'pv_plastic_viscosity',
     prod: 'sulfatrol',
     cost: 'costo_diario_productos',
-    costX: 'dia'
+    costX: 'dia',
+    axis: { mw:'depth', prop:'depth', prod:'depth' }
   },
   cat: { sel:null, newCliente:'', newPozo:'', pozoFilter:'', editing:null, editValue:'', busyMsg:'' },
   imp: { open:false, busy:'', fileName:'', rows:[], fatal:'', ignored:[], result:null, showAll:false },
@@ -1041,10 +1042,18 @@ function renderDashboard(){
 
   var noData = total ? '' : 'No hay registros con los filtros seleccionados.';
 
-  html += chartCard('🧪','Peso del Lodo (MW)','Densidad reportada (ppg) por profundidad (MD ft).','','chart-mw', noData);
-  html += chartCard('🔬','Propiedades Reológicas','Valor reportado por profundidad. Elige la propiedad:', chipRow('chip-props','dash-prop',props,STATE.dash.prop),'chart-prop', noData);
-  html += chartCard('🧴','Dosificación de Productos','Dosificación reportada por profundidad. Solo aparecen los productos con datos en los filtros actuales:',
-    prods.length ? chipRow('chip-prods','dash-prod',prods,STATE.dash.prod) : '', 'chart-prod', noData || (prods.length ? '' : 'Ningún registro filtrado tiene dosificación de productos.'));
+  ['mw','prop','prod'].forEach(function(k){ if(['depth','fecha'].indexOf(STATE.dash.axis[k])<0) STATE.dash.axis[k] = 'depth'; });
+  var ax = STATE.dash.axis;
+  var axisToggle = function(k){
+    return '<div class="chip-select" id="chip-axis-'+k+'" style="margin-top:-4px;"><span style="font-size:11.5px;font-weight:700;color:var(--text-faint);align-self:center;margin-right:4px;">Ver contra:</span>' +
+      '<button class="chip-btn '+(ax[k]==='depth'?'active':'')+'" data-action="dash-axis" data-k="'+k+'" data-x="depth">Profundidad</button>' +
+      '<button class="chip-btn '+(ax[k]==='fecha'?'active':'')+'" data-action="dash-axis" data-k="'+k+'" data-x="fecha">Fecha</button></div>';
+  };
+  var vs = function(k){ return ax[k]==='fecha' ? 'por fecha del reporte' : 'por profundidad (MD ft)'; };
+  html += chartCard('🧪','Peso del Lodo (MW)','Densidad reportada (ppg) '+vs('mw')+'.', axisToggle('mw'),'chart-mw', noData);
+  html += chartCard('🔬','Propiedades Reológicas','Valor reportado '+vs('prop')+'. Elige la propiedad:', chipRow('chip-props','dash-prop',props,STATE.dash.prop) + axisToggle('prop'),'chart-prop', noData);
+  html += chartCard('🧴','Dosificación de Productos','Dosificación reportada '+vs('prod')+'. Solo aparecen los productos con datos en los filtros actuales:',
+    (prods.length ? chipRow('chip-prods','dash-prod',prods,STATE.dash.prod) : '') + axisToggle('prod'), 'chart-prod', noData || (prods.length ? '' : 'Ningún registro filtrado tiene dosificación de productos.'));
   if(['dia','fecha'].indexOf(STATE.dash.costX)<0) STATE.dash.costX = 'dia';
   var costXToggle = '<div class="chip-select" id="chip-costx" style="margin-top:-4px;"><span style="font-size:11.5px;font-weight:700;color:var(--text-faint);align-self:center;margin-right:4px;">Eje X:</span>' +
     '<button class="chip-btn '+(STATE.dash.costX==='dia'?'active':'')+'" data-action="dash-costx" data-x="dia">Días de operación</button>' +
@@ -1093,11 +1102,12 @@ function depthLineChart(canvasId, key, recs, fid, xTitle, theme, money){
   }catch(e){ console.error(canvasId+' error', e); }
 }
 
-function timeLineChart(canvasId, key, recs, fid, yTitle, theme, mode){
+function timeLineChart(canvasId, key, recs, fid, yTitle, theme, mode, isMoney){
   var canvas = document.getElementById(canvasId);
   if(!canvas) return;
   var series = wellSeries(recs, fid, mode);
   var money = function(v){ return '$'+Number(v).toLocaleString('es-CO'); };
+  var plain = function(v){ return Number(v).toLocaleString('es-CO'); };
   try{
     DASH_CHARTS[key] = new Chart(canvas, {
       type: 'line',
@@ -1108,7 +1118,7 @@ function timeLineChart(canvasId, key, recs, fid, yTitle, theme, mode){
         scales:{
           x:{ type:'linear', title:{display:true, text: mode==='dia' ? 'Día de operación (desde el primer reporte del pozo)' : 'Fecha del reporte'}, grid:{color:theme.grid},
               ticks: mode==='dia' ? { precision:0, callback:function(v){ return Number.isInteger(v) ? 'Día '+v : ''; } } : { callback:function(v){ return dayLabel(v); }, maxRotation:0, autoSkipPadding:12 } },
-          y:{ type:'linear', beginAtZero:true, title:{display:true, text:yTitle}, grid:{color:theme.grid}, ticks:{ callback: money } }
+          y:{ type:'linear', beginAtZero:!!isMoney, title:{display:true, text:yTitle}, grid:{color:theme.grid}, ticks:{ callback: isMoney ? money : plain } }
         },
         plugins:{
           legend:{ display: series.length>0, position:'bottom', labels:{ boxWidth:18, boxHeight:2, padding:12 } },
@@ -1116,7 +1126,7 @@ function timeLineChart(canvasId, key, recs, fid, yTitle, theme, mode){
             title:function(items){ return items.length ? items[0].dataset.fullLabel : ''; },
             label:function(it){
               var p = it.raw || {};
-              return (mode==='dia' ? 'Día '+it.parsed.x+' ('+fmtDate(p.fecha)+')' : fmtDate(p.fecha)) + ': ' + fmtUSD(it.parsed.y);
+              return (mode==='dia' ? 'Día '+it.parsed.x+' ('+fmtDate(p.fecha)+')' : fmtDate(p.fecha)) + ': ' + (isMoney ? fmtUSD(it.parsed.y) : yTitle+' '+plain(it.parsed.y));
             }
           } }
         }
@@ -1134,10 +1144,14 @@ function renderDashboardCharts(){
   Object.keys(DASH_CHARTS).forEach(function(k){ try{ DASH_CHARTS[k].destroy(); }catch(e){} });
   DASH_CHARTS = {};
   var recs = getRecordsForDashPozo();
-  depthLineChart('chart-mw', 'mw', recs, 'density', 'MW (ppg)', theme);
-  depthLineChart('chart-prop', 'prop', recs, STATE.dash.prop, fieldLabel(STATE.dash.prop), theme);
-  depthLineChart('chart-prod', 'prod', recs, STATE.dash.prod, fieldLabel(STATE.dash.prod), theme);
-  timeLineChart('chart-cost', 'cost', recs, STATE.dash.cost, fieldLabel(STATE.dash.cost), theme, STATE.dash.costX);
+  var plot = function(canvasId, key, fid, title){
+    if(STATE.dash.axis[key]==='fecha') timeLineChart(canvasId, key, recs, fid, title, theme, 'fecha', false);
+    else depthLineChart(canvasId, key, recs, fid, title, theme);
+  };
+  plot('chart-mw', 'mw', 'density', 'MW (ppg)');
+  plot('chart-prop', 'prop', STATE.dash.prop, fieldLabel(STATE.dash.prop));
+  plot('chart-prod', 'prod', STATE.dash.prod, fieldLabel(STATE.dash.prod));
+  timeLineChart('chart-cost', 'cost', recs, STATE.dash.cost, fieldLabel(STATE.dash.cost), theme, STATE.dash.costX, true);
 }
 
 /* ---------- HISTORIAL TAB ---------- */
@@ -2319,6 +2333,10 @@ function onAction(e){
       break;
     case 'dash-cost':
       STATE.dash.cost = el.getAttribute('data-fid');
+      renderAll();
+      break;
+    case 'dash-axis':
+      STATE.dash.axis[el.getAttribute('data-k')] = el.getAttribute('data-x');
       renderAll();
       break;
     case 'dash-costx':
