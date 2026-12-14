@@ -352,6 +352,20 @@ body{
 .imp-st.ok{color:var(--ok); background:var(--ok-soft);}
 .imp-st.dup{color:var(--warn); background:var(--warn-soft);}
 .imp-st.err{color:var(--danger); background:var(--danger-soft);}
+.ms{position:relative; width:100%;}
+.ms-btn{width:100%; display:flex; justify-content:space-between; align-items:center; gap:8px; padding:9px 10px; border-radius:9px; border:1.5px solid var(--border); background:var(--bg-sunken); color:var(--text); font-size:13px; cursor:pointer; font-family:inherit; text-align:left; text-transform:none; letter-spacing:0; font-weight:600;}
+.ms-btn span:first-child{overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+.ms.open .ms-btn{border-color:var(--accent);}
+.ms-pop{position:absolute; z-index:60; top:calc(100% + 4px); left:0; min-width:100%; width:max-content; max-width:320px; max-height:300px; overflow:auto; background:var(--bg-elev); border:1px solid var(--border); border-radius:10px; box-shadow:var(--shadow); padding:6px;}
+.ms-tools{display:flex; gap:6px; padding:2px 2px 6px; border-bottom:1px solid var(--border); margin-bottom:4px;}
+.ms-tools button{border:1px solid var(--border); background:var(--bg-sunken); color:var(--text); border-radius:7px; padding:4px 9px; font-size:11.5px; font-weight:700; cursor:pointer; font-family:inherit;}
+.ms-opt{display:flex; align-items:center; gap:8px; padding:6px 6px; border-radius:7px; font-size:13px; cursor:pointer; text-transform:none; letter-spacing:0; font-weight:600; color:var(--text);}
+.ms-opt:hover{background:var(--bg-sunken);}
+.ms-opt input{width:16px; height:16px; accent-color:var(--accent); margin:0;}
+.ms-empty{font-size:12px; color:var(--text-faint); padding:8px;}
+.filters-card .ms .ms-opt, .dash-filters .ms .ms-opt{flex-direction:row !important; min-width:0 !important; text-transform:none !important; letter-spacing:0 !important; font-size:13px !important; color:var(--text) !important;}
+.filters-card .ms .ms-opt input, .dash-filters .ms .ms-opt input{width:16px !important; height:16px; padding:0 !important; border:none; flex:0 0 auto;}
+.filters-card > .grow .ms-btn{padding:9px 10px;}
 </style>
 </head>
 <body>
@@ -361,7 +375,7 @@ body{
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
 <script id="plan-data" type="application/json">{"mw_curve": [{"md": 0, "mw": 10.5}, {"md": 250, "mw": 10.5}, {"md": 500, "mw": 10.5}, {"md": 1900, "mw": 10.5}, {"md": 1900, "mw": 10.6}, {"md": 2000, "mw": 10.6}, {"md": 2500, "mw": 10.6}, {"md": 3300, "mw": 10.6}, {"md": 4700, "mw": 10.8}, {"md": 5300, "mw": 11.5}, {"md": 5600, "mw": 12}, {"md": 5700, "mw": 12}, {"md": 6000, "mw": 12}, {"md": 6500, "mw": 12}, {"md": 7716, "mw": 12}, {"md": 7716, "mw": 12}], "formation_tops": [{"fm": "Guayabo", "md_plan": "SUP", "md_real": "SUP"}, {"fm": "Areniscas Sup.", "md_plan": 532, "md_real": 532}, {"fm": "Lutita E", "md_plan": 2312, "md_real": 2312}, {"fm": "Unidad C1", "md_plan": 2748, "md_real": 2748}, {"fm": "Arenisca Carbonera", "md_plan": 3677, "md_real": 3677}, {"fm": "Unidad C2", "md_plan": 3926, "md_real": 3926}, {"fm": "Lutita E3", "md_plan": 6530, "md_real": 6530}, {"fm": "Unidad T1", "md_plan": 6940, "md_real": 6940}, {"fm": "Lutita E4", "md_plan": 7105, "md_real": 7105}, {"fm": "Unidad T2", "md_plan": 7726, "md_real": 7726}, {"fm": "Unidad K1 Superior", "md_plan": 7833, "md_real": 7833}, {"fm": "Unidad K1 Inferior", "md_plan": 8058, "md_real": 8020}, {"fm": "Unidad K2", "md_plan": 8283, "md_real": 8271}, {"fm": "Unidad K2_30", "md_plan": 8617, "md_real": 8597}, {"fm": "TD", "md_plan": 9046, "md_real": 9020}], "revestimientos": [{"label": "CSG 13 3/8 IN", "md": 1915}, {"label": "CSG 9 5/8 IN", "md": 6415}, {"label": "LINER 7 IN", "md": 7487}], "propiedades": {"pv_plastic_viscosity": [{"md": 1050, "min": 12, "max": 20}, {"md": 4000, "min": 12, "max": 20}, {"md": 4000, "min": 14, "max": 22}, {"md": 5900, "min": 14, "max": 22}, {"md": 5900, "min": 15, "max": 25}, {"md": 10609, "min": 15, "max": 25}, {"md": 10609, "min": 15, "max": 25}, {"md": 11533, "min": 15, "max": 25}], "yp_yield_point": [{"md": 1050, "min": 18, "max": 25}, {"md": 4000, "min": 18, "max": 25}, {"md": 4000, "min": 20, "max": 25}, {"md": 5900, "min": 20, "max": 25}, {"md": 5900, "min": 22, "max": 30}, {"md": 10609, "min": 22, "max": 30}, {"md": 10609, "min": 28, "max": 30}, {"md": 11533, "min": 28, "max": 30}], "ys_yield_stress": [{"md": 1050, "min": 5, "max": null}, {"md": 4000, "min": 5, "max": null}, {"md": 4000, "min": 8, "max": null}, {"md": 5900, "min": 8, "max": null}, {"md": 5900, "min": 10, "max": null}, {"md": 10609, "min": 10, "max": null}, {"md": 10609, "min": 10, "max": null}, {"md": 11533, "min": 10, "max": null}], "mbt": [{"md": 1050, "min": null, "max": 15}, {"md": 4000, "min": null, "max": 15}, {"md": 4000, "min": null, "max": 17.5}, {"md": 5900, "min": null, "max": 17.5}, {"md": 5900, "min": null, "max": 22.5}, {"md": 10609, "min": null, "max": 22.5}, {"md": 10609, "min": null, "max": 7.5}, {"md": 11533, "min": null, "max": 7.5}], "api": [{"md": 1050, "min": null, "max": 6}, {"md": 4000, "min": null, "max": 6}, {"md": 4000, "min": null, "max": 6}, {"md": 5900, "min": null, "max": 6}, {"md": 5900, "min": null, "max": 5}, {"md": 10609, "min": null, "max": 5}, {"md": 10609, "min": null, "max": 5}, {"md": 11533, "min": null, "max": 5}], "hthp": [{"md": 1050, "min": null, "max": null}, {"md": 4000, "min": null, "max": null}, {"md": 4000, "min": null, "max": 14}, {"md": 5900, "min": null, "max": 14}, {"md": 5900, "min": null, "max": 14}, {"md": 10609, "min": null, "max": 14}, {"md": 10609, "min": null, "max": 16}, {"md": 11533, "min": null, "max": 16}], "ph": [{"md": 1050, "min": 9.5, "max": 10.5}, {"md": 4000, "min": 9.5, "max": 10.5}, {"md": 4000, "min": 9.5, "max": 10.5}, {"md": 5900, "min": 9.5, "max": 10.5}, {"md": 5900, "min": 10.3, "max": 10.8}, {"md": 10609, "min": 10.3, "max": 10.8}, {"md": 10609, "min": 9.5, "max": 10}, {"md": 11533, "min": 9.5, "max": 10}], "coef_lubricidad": [{"md": 1050, "min": 0.17, "max": 0.2}, {"md": 4000, "min": 0.17, "max": 0.2}, {"md": 4000, "min": 0.16, "max": 0.19}, {"md": 5900, "min": 0.16, "max": 0.19}, {"md": 5900, "min": 0.15, "max": 0.19}, {"md": 10609, "min": 0.15, "max": 0.19}, {"md": 10609, "min": 0.17, "max": 0.2}, {"md": 11533, "min": 0.17, "max": 0.2}]}, "propiedades_labels": {"pv_plastic_viscosity": "PV - Viscosidad Plástica (cp)", "yp_yield_point": "YP - Yield Point (lb/100ft²)", "ys_yield_stress": "YS - Yield Stress (lb/100ft²)", "mbt": "MBT", "api": "API (cm³)", "hthp": "HTHP (cc/30min)", "ph": "pH", "coef_lubricidad": "Coeficiente de Lubricidad"}, "concentraciones": {"sulfatrol": [{"md": 1050, "min": null, "max": null}, {"md": 4000, "min": null, "max": null}, {"md": 4000, "min": 1, "max": 5}, {"md": 5900, "min": 2, "max": 5}, {"md": 5900, "min": 3, "max": 6}, {"md": 10609, "min": 3, "max": 6}, {"md": 10609, "min": 3, "max": 8}, {"md": 11533, "min": null, "max": null}], "claytrol_xpr": [{"md": 1050, "min": 1, "max": 2}, {"md": 4000, "min": 1, "max": 2}, {"md": 4000, "min": 2, "max": 4}, {"md": 5900, "min": 2, "max": 4}, {"md": 5900, "min": 3, "max": 6}, {"md": 10609, "min": 3, "max": 6}, {"md": 10609, "min": 2, "max": 3}, {"md": 11533, "min": 2, "max": 3}], "shaleplex": [{"md": 1050, "min": null, "max": null}, {"md": 4000, "min": null, "max": null}, {"md": 4000, "min": null, "max": null}, {"md": 5900, "min": null, "max": null}, {"md": 5900, "min": 0.5, "max": 2}, {"md": 10609, "min": 0.5, "max": 2}, {"md": 10609, "min": null, "max": null}, {"md": 11533, "min": null, "max": null}], "tera_rate": [{"md": 1050, "min": 1, "max": 2.5}, {"md": 4000, "min": 1, "max": 2.5}, {"md": 4000, "min": 2.5, "max": 3.5}, {"md": 5900, "min": 2.5, "max": 3.5}, {"md": 5900, "min": 2.5, "max": 3.5}, {"md": 10609, "min": 2.5, "max": 3.5}, {"md": 10609, "min": null, "max": null}, {"md": 11533, "min": null, "max": null}], "lignito_total": [{"md": 1050, "min": 2, "max": 4}, {"md": 4000, "min": 2, "max": 4}, {"md": 4000, "min": 2, "max": 4}, {"md": 5900, "min": 2, "max": 4}, {"md": 5900, "min": 2, "max": 4}, {"md": 10609, "min": 2, "max": 4}, {"md": 10609, "min": null, "max": null}, {"md": 11533, "min": null, "max": null}], "max_shield": [{"md": 1050, "min": null, "max": null}, {"md": 4000, "min": null, "max": null}, {"md": 4000, "min": null, "max": null}, {"md": 5900, "min": null, "max": null}, {"md": 5900, "min": 0.5, "max": 1}, {"md": 10609, "min": 0.5, "max": 1}, {"md": 10609, "min": null, "max": null}, {"md": 11533, "min": null, "max": null}]}, "concentraciones_labels": {"sulfatrol": "Sulfatrol (ppb)", "claytrol_xpr": "Claytrol XPR (ppb)", "shaleplex": "Shale-Plex (ppb)", "tera_rate": "Tera-Rate (ppb)", "lignito_total": "Lignito Total (ppb)", "max_shield": "Max-Shield (ppb)"}}</script>
-<script id="app-data" type="application/json">{"fields": [{"id": "rig", "label": "Rig", "section": "ident", "type": "text", "calc": null}, {"id": "departamento", "label": "Departamento", "section": "ident", "type": "text", "calc": null}, {"id": "municipio", "label": "Municipio", "section": "ident", "type": "text", "calc": null}, {"id": "hole_section", "label": "Hole Section", "section": "ident", "type": "text", "calc": null}, {"id": "fecha", "label": "Fecha", "section": "ident", "type": "date", "calc": null}, {"id": "formacion", "label": "Formacion", "section": "ident", "type": "text", "calc": null}, {"id": "tipo_lodo", "label": "Tipo de lodo", "section": "ident", "type": "text", "calc": null}, {"id": "hole_depth", "label": "Hole Depth (ft)", "section": "perf", "type": "number", "calc": null}, {"id": "bit_depth", "label": "Bit depth (ft)", "section": "perf", "type": "number", "calc": null}, {"id": "inclinacion", "label": "Inclinacion (°)", "section": "perf", "type": "number", "calc": null}, {"id": "rop", "label": "ROP (ft/hr)", "section": "perf", "type": "number", "calc": null}, {"id": "tipo_broca", "label": "Tipo de broca", "section": "perf", "type": "text", "calc": null}, {"id": "caudal", "label": "CAUDAL (QPM)", "section": "perf", "type": "number", "calc": null}, {"id": "temp_flow_line", "label": "Temp Flow Line (°F)", "section": "perf", "type": "number", "calc": null}, {"id": "temp_fondo", "label": "Temp Fondo (°F)", "section": "perf", "type": "number", "calc": null}, {"id": "density", "label": "Density (ppg)", "section": "reo", "type": "number", "calc": null}, {"id": "r600", "label": "R600", "section": "reo", "type": "number", "calc": null}, {"id": "r300", "label": "R300", "section": "reo", "type": "number", "calc": null}, {"id": "r200", "label": "R200", "section": "reo", "type": "number", "calc": null}, {"id": "r100", "label": "R100", "section": "reo", "type": "number", "calc": null}, {"id": "r6", "label": "R6", "section": "reo", "type": "number", "calc": null}, {"id": "r3", "label": "R3", "section": "reo", "type": "number", "calc": null}, {"id": "ys_yield_stress", "label": "YS - Yield Stress (lb/100ft²)", "section": "reo", "type": "number", "calc": "ys"}, {"id": "pv_plastic_viscosity", "label": "PV - Plastic Viscosity (cp)", "section": "reo", "type": "number", "calc": "pv"}, {"id": "yp_yield_point", "label": "YP - Yield Point (lb/100ft²)", "section": "reo", "type": "number", "calc": "yp"}, {"id": "gel_10", "label": "GEL 10'' (lb/100ft²)", "section": "reo", "type": "number", "calc": null}, {"id": "gel_10_2", "label": "GEL 10' (lb/100ft²)", "section": "reo", "type": "number", "calc": null}, {"id": "gel_30", "label": "GEL 30' (lb/100ft²)", "section": "reo", "type": "number", "calc": null}, {"id": "api", "label": "API (cm³)", "section": "reo", "type": "number", "calc": null}, {"id": "ph", "label": "pH", "section": "reo", "type": "number", "calc": null}, {"id": "mbt", "label": "MBT", "section": "solidos", "type": "number", "calc": null}, {"id": "drilled_solids", "label": "Drilled solids (%)", "section": "solidos", "type": "number", "calc": null}, {"id": "lgs", "label": "% LGS", "section": "solidos", "type": "number", "calc": null}, {"id": "hgs", "label": "% HGS", "section": "solidos", "type": "number", "calc": null}, {"id": "h2o", "label": "% H2O", "section": "solidos", "type": "number", "calc": null}, {"id": "oil_lub", "label": "% Oil/Lub", "section": "solidos", "type": "number", "calc": null}, {"id": "sol", "label": "% Sol", "section": "solidos", "type": "number", "calc": null}, {"id": "sg_average", "label": "SG Average", "section": "solidos", "type": "number", "calc": null}, {"id": "arena", "label": "% Arena", "section": "solidos", "type": "number", "calc": null}, {"id": "hthp", "label": "HTHP (cc/30min)", "section": "solidos", "type": "number", "calc": null}, {"id": "ppt_total", "label": "PPT Total", "section": "solidos", "type": "number", "calc": null}, {"id": "spurt_loss", "label": "Spurt Loss", "section": "solidos", "type": "number", "calc": null}, {"id": "ggt", "label": "GGT", "section": "solidos", "type": "number", "calc": null}, {"id": "al", "label": "Al+++", "section": "solidos", "type": "number", "calc": null}, {"id": "amine_excess", "label": "Amine Excess", "section": "solidos", "type": "number", "calc": null}, {"id": "coef_lubricidad", "label": "Coef. Lubricidad", "section": "solidos", "type": "number", "calc": null}, {"id": "psd_d10", "label": "PSD / D10", "section": "solidos", "type": "number", "calc": null}, {"id": "psd_d50", "label": "PSD / D50", "section": "solidos", "type": "number", "calc": null}, {"id": "psd_d90", "label": "PSD / D90", "section": "solidos", "type": "number", "calc": null}, {"id": "cst", "label": "CST (seg)", "section": "solidos", "type": "number", "calc": null}, {"id": "metal_shaving", "label": "Metal shaving (g/bbl)", "section": "solidos", "type": "number", "calc": null}, {"id": "owr", "label": "OWR (aceite/agua)", "section": "solidos", "type": "text", "calc": null}, {"id": "ppt_total_5", "label": "PPT Total 5 micrones (cc/30 min)", "section": "solidos", "type": "number", "calc": null}, {"id": "spurt_loss_5", "label": "Spurt Loss 5 micrones (cc)", "section": "solidos", "type": "number", "calc": null}, {"id": "ee", "label": "EE (V)", "section": "solidos", "type": "number", "calc": null}, {"id": "exceso_cal", "label": "Exceso de cal (lb/bbl)", "section": "solidos", "type": "number", "calc": null}, {"id": "cl_wps", "label": "Cl- WPS (mg/L)", "section": "solidos", "type": "number", "calc": null}, {"id": "cec", "label": "CEC", "section": "solidos", "type": "number", "calc": null}, {"id": "cloruro", "label": "Cloruro (mg/L)", "section": "solidos", "type": "number", "calc": null}, {"id": "mil_gel_bentonita", "label": "MIL-GEL / Bentonita (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "ben_ex", "label": "BEN-EX (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "xanplex_d_goma_xantica", "label": "Xanplex D / Goma Xantica (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "mil_pac_lv", "label": "MIL PAC LV (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "kem_seal", "label": "KEM-SEAL (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "biolose", "label": "BIOLOSE (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "permalose_ht", "label": "PERMALOSE HT (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "ligcon", "label": "LIGCON (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "sulfatrol", "label": "SULFATROL (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "lc_lube", "label": "LC-LUBE (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "chemtrol_x", "label": "CHEMTROL X (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "max_shield", "label": "MAX-SHIELD (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "max_shield_2", "label": "MAX-SHIELD (% v/v)", "section": "quimicos", "type": "number", "calc": "ratio"}, {"id": "shaleplex", "label": "SHALEPLEX (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "claytrol_xpr", "label": "CLAYTROL XPR (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "caustic_soda", "label": "Caustic Soda (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "lime", "label": "LIME (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "caco3_m1200", "label": "CaCO3 M1200 (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "caco3_m600", "label": "CaCO3 M600 (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "caco3_m325", "label": "CaCO3 M325 (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "caco3_m200", "label": "CaCO3 M200 (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "caco3_m_40_100", "label": "CaCO3 M 40-100 (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "caco3_m10_40", "label": "CaCO3 M10-40 (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "barite", "label": "BARITE (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "new_drill_lv", "label": "NEW-DRILL LV (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "cf_desco_ii", "label": "CF DESCO II (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "tera_rate", "label": "TERA-RATE (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "tera_rate_2", "label": "TERA-RATE (% v/v)", "section": "quimicos", "type": "number", "calc": "ratio"}, {"id": "lati_lube", "label": "LATI-LUBE (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "lati_lube_2", "label": "LATI-LUBE (% v/v)", "section": "quimicos", "type": "number", "calc": null}, {"id": "ld_9", "label": "LD-9 (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "lipcide_g_2", "label": "Lipcide G-2 (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "pronto_plug", "label": "Pronto Plug (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "lignito_total", "label": "LIGNITO TOTAL (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "antiespumante", "label": "Antiespumante (alcoholes/ácidos grasos) (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "grafito", "label": "Grafito (material obturante) (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "black_magic_sft", "label": "Black Magic SFT (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "rop_enhancer", "label": "ROP Enhancer (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "rop_enhancer_2", "label": "ROP Enhancer (% v/v)", "section": "quimicos", "type": "number", "calc": null}, {"id": "lubricante_de_origen_vegetal", "label": "Lubricante de Origen Vegetal (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "lubricante_de_origen_vegetal_2", "label": "Lubricante de Origen Vegetal (% v/v)", "section": "quimicos", "type": "number", "calc": null}, {"id": "cyfloc_1143", "label": "CYFLOC 1143 (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "chek_flow", "label": "CHEK FLOW (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "carbogel", "label": "CARBOGEL (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "carbogel_ii", "label": "CARBOGEL II (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "carbo_mul_ht", "label": "CARBO MUL HT (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "carbo_tec", "label": "CARBO TEC (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "carbotrol", "label": "CARBOTROL (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "gilsonita", "label": "GILSONITA (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "carbotrol_gilsonita", "label": "CARBOTROL / GILSONITA (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "delta_lift", "label": "DELTA LIFT (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "nano_shield", "label": "NANO SHIELD (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "perd_shaker", "label": "Vol. total perdido shaker (bbl)", "section": "perdidas", "type": "number", "calc": null}, {"id": "perd_mud_cleaner", "label": "Vol. total perdido mud cleaner (bbl)", "section": "perdidas", "type": "number", "calc": null}, {"id": "perd_centrifuga", "label": "Vol. total perdido centrífuga (bbl)", "section": "perdidas", "type": "number", "calc": null}, {"id": "perd_evaporacion", "label": "Pérdidas diarias por evaporación (bbl)", "section": "perdidas", "type": "number", "calc": null}, {"id": "perd_fondo", "label": "Pérdidas diarias en fondo - downhole (bbl)", "section": "perdidas", "type": "number", "calc": null}, {"id": "perd_viaje", "label": "Pérdidas en viaje - trip (bbl)", "section": "perdidas", "type": "number", "calc": null}, {"id": "perd_dewatering", "label": "Descargado / dewatering (bbl)", "section": "perdidas", "type": "number", "calc": null}, {"id": "perd_totales_diarias", "label": "Pérdidas totales diarias (bbl)", "section": "perdidas", "type": "number", "calc": "sum"}, {"id": "perd_totales_acum", "label": "Pérdidas totales acumuladas (bbl)", "section": "perdidas", "type": "number", "calc": "cum"}, {"id": "perd_total_seccion", "label": "Total pérdidas de la sección (bbl)", "section": "perdidas", "type": "number", "calc": null}, {"id": "add_agua_industrial", "label": "Adición agua industrial (bbl)", "section": "adiciones", "type": "number", "calc": null}, {"id": "add_agua_reciclada", "label": "Adición agua reciclada (bbl)", "section": "adiciones", "type": "number", "calc": null}, {"id": "add_producto", "label": "Adición de producto (bbl)", "section": "adiciones", "type": "number", "calc": null}, {"id": "add_densificante", "label": "Adición material densificante (bbl)", "section": "adiciones", "type": "number", "calc": null}, {"id": "add_lodo", "label": "Adición de lodo (bbl)", "section": "adiciones", "type": "number", "calc": null}, {"id": "add_coesgen", "label": "Adición fluido base COESGEN (bbl)", "section": "adiciones", "type": "number", "calc": null}, {"id": "add_tdu", "label": "Adición fluido base TDU (bbl)", "section": "adiciones", "type": "number", "calc": null}, {"id": "add_otras", "label": "Otras adiciones (bbl)", "section": "adiciones", "type": "number", "calc": null}, {"id": "adiciones_diarias", "label": "Adiciones diarias (bbl)", "section": "adiciones", "type": "number", "calc": "sum"}, {"id": "volumen_final", "label": "Volumen final - ending volume (bbl)", "section": "adiciones", "type": "number", "calc": null}, {"id": "agua_reciclada_control", "label": "Agua reciclada - solo control (bbl)", "section": "adiciones", "type": "number", "calc": null}, {"id": "costo_diario_productos", "label": "Costo diario productos (US$)", "section": "costos", "type": "number", "calc": null}, {"id": "costo_acumulado_productos", "label": "Costo acumulado productos (US$)", "section": "costos", "type": "number", "calc": "cum"}, {"id": "costo_diario_ingenieria", "label": "Costo diario ingeniería (US$)", "section": "costos", "type": "number", "calc": null}, {"id": "costo_ingenieria_acumulado", "label": "Costo ingeniería acumulado (US$)", "section": "costos", "type": "number", "calc": null}, {"id": "costo_prod_ing_acumulado", "label": "Costo prod + ing. acumulado (US$)", "section": "costos", "type": "number", "calc": null}, {"id": "costo_total_diario", "label": "Costo total diario (US$)", "section": "costos", "type": "number", "calc": null}, {"id": "costo_total_acumulado_seccion", "label": "Costo total acumulado sección (US$)", "section": "costos", "type": "number", "calc": null}, {"id": "costo_total_acumulado_pozo", "label": "Costo total acumulado pozo (US$)", "section": "costos", "type": "number", "calc": null}, {"id": "cost_bbl_solo_productos", "label": "Cost/bbl - Solo productos (US$)", "section": "costos", "type": "number", "calc": null}, {"id": "cost_bbl_prod_ing", "label": "Cost/bbl - Prod + Ing (US$)", "section": "costos", "type": "number", "calc": null}, {"id": "cost_bbl_prod_ing_aloj", "label": "Cost/bbl - Prod+Ing+Aloj (US$)", "section": "costos", "type": "number", "calc": null}, {"id": "cost_bbl_prod_ing_aloj_transp", "label": "Cost/bbl - Prod+Ing+Aloj+Transp (US$)", "section": "costos", "type": "number", "calc": null}, {"id": "actual_bbl_ft", "label": "Actual bbl/ft", "section": "costos", "type": "number", "calc": null}, {"id": "cost_ft_prod", "label": "Cost/ft - Prod (US$)", "section": "costos", "type": "number", "calc": null}, {"id": "otros_costos", "label": "Otros costos diarios (US$)", "section": "costos", "type": "number", "calc": null}, {"id": "costo_transporte", "label": "Costo diario transporte (US$)", "section": "costos", "type": "number", "calc": null}, {"id": "costo_transporte_acum", "label": "Costo transporte acumulado (US$)", "section": "costos", "type": "number", "calc": "cum"}, {"id": "otros_costos_acum", "label": "Otros costos acumulados (US$)", "section": "costos", "type": "number", "calc": "cum"}], "sections": ["ident", "perf", "reo", "solidos", "quimicos", "perdidas", "adiciones", "costos"], "sectionMeta": {"ident": {"title": "Identificación del Reporte", "icon": "📍"}, "perf": {"title": "Parámetros de Perforación", "icon": "⚙️"}, "reo": {"title": "Reología del Lodo", "icon": "🧪"}, "solidos": {"title": "Sólidos y Propiedades Químicas", "icon": "🔬"}, "quimicos": {"title": "Productos Químicos y Dosificación", "icon": "🧴"}, "costos": {"title": "Costos", "icon": "💵"}, "perdidas": {"title": "Pérdidas de Volumen", "icon": "💧"}, "adiciones": {"title": "Adiciones y Volumen", "icon": "🛢️"}}, "clientesPozos": {"clientes": ["ECOPETROL", "PERENCO", "SIERRACOL"], "pozos": {"ECOPETROL": ["FLOREÑA N18", "FLOREÑA N18Z", "FLOREÑA N18Y", "FLOREÑA N18Y ST1", "FLOREÑA N18Y ST2", "FLOREÑA N18Y ST3", "FLOREÑA N18Y ST4", "FLOREÑA N18Y ST5", "FLOREÑA N18Y ST6", "FLOREÑA N18Y ST7", "LIRIA YZ10 ST1", "LIRIA YZ10 ST2", "LIRIA YZ10 ST3", "CAN 272", "CAN 272 Side Track"], "PERENCO": ["GUARILAQUE-W"], "SIERRACOL": ["CAÑO RONDON 26", "CARICARE 31", "CARICARE 32"]}}}</script>
+<script id="app-data" type="application/json">{"fields": [{"id": "rig", "label": "Rig", "section": "ident", "type": "text", "calc": null}, {"id": "departamento", "label": "Departamento", "section": "ident", "type": "text", "calc": null}, {"id": "municipio", "label": "Municipio", "section": "ident", "type": "text", "calc": null}, {"id": "hole_section", "label": "Hole Section", "section": "ident", "type": "text", "calc": null}, {"id": "fecha", "label": "Fecha", "section": "ident", "type": "date", "calc": null}, {"id": "formacion", "label": "Formacion", "section": "ident", "type": "text", "calc": null}, {"id": "tipo_lodo", "label": "Tipo de lodo", "section": "ident", "type": "text", "calc": null}, {"id": "hole_depth", "label": "Hole Depth (ft)", "section": "perf", "type": "number", "calc": null}, {"id": "bit_depth", "label": "Bit depth (ft)", "section": "perf", "type": "number", "calc": null}, {"id": "inclinacion", "label": "Inclinacion (°)", "section": "perf", "type": "number", "calc": null}, {"id": "rop", "label": "ROP (ft/hr)", "section": "perf", "type": "number", "calc": null}, {"id": "tipo_broca", "label": "Tipo de broca", "section": "perf", "type": "text", "calc": null}, {"id": "caudal", "label": "CAUDAL (QPM)", "section": "perf", "type": "number", "calc": null}, {"id": "temp_flow_line", "label": "Temp Flow Line (°F)", "section": "perf", "type": "number", "calc": null}, {"id": "temp_fondo", "label": "Temp Fondo (°F)", "section": "perf", "type": "number", "calc": null}, {"id": "density", "label": "Density (ppg)", "section": "reo", "type": "number", "calc": null}, {"id": "r600", "label": "R600", "section": "reo", "type": "number", "calc": null}, {"id": "r300", "label": "R300", "section": "reo", "type": "number", "calc": null}, {"id": "r200", "label": "R200", "section": "reo", "type": "number", "calc": null}, {"id": "r100", "label": "R100", "section": "reo", "type": "number", "calc": null}, {"id": "r6", "label": "R6", "section": "reo", "type": "number", "calc": null}, {"id": "r3", "label": "R3", "section": "reo", "type": "number", "calc": null}, {"id": "ys_yield_stress", "label": "YS - Yield Stress (lb/100ft²)", "section": "reo", "type": "number", "calc": "ys"}, {"id": "pv_plastic_viscosity", "label": "PV - Plastic Viscosity (cp)", "section": "reo", "type": "number", "calc": "pv"}, {"id": "yp_yield_point", "label": "YP - Yield Point (lb/100ft²)", "section": "reo", "type": "number", "calc": "yp"}, {"id": "gel_10", "label": "GEL 10'' (lb/100ft²)", "section": "reo", "type": "number", "calc": null}, {"id": "gel_10_2", "label": "GEL 10' (lb/100ft²)", "section": "reo", "type": "number", "calc": null}, {"id": "gel_30", "label": "GEL 30' (lb/100ft²)", "section": "reo", "type": "number", "calc": null}, {"id": "api", "label": "API (cm³)", "section": "reo", "type": "number", "calc": null}, {"id": "ph", "label": "pH", "section": "reo", "type": "number", "calc": null}, {"id": "mbt", "label": "MBT", "section": "solidos", "type": "number", "calc": null}, {"id": "drilled_solids", "label": "Drilled solids (%)", "section": "solidos", "type": "number", "calc": null}, {"id": "lgs", "label": "% LGS", "section": "solidos", "type": "number", "calc": null}, {"id": "hgs", "label": "% HGS", "section": "solidos", "type": "number", "calc": null}, {"id": "h2o", "label": "% H2O", "section": "solidos", "type": "number", "calc": null}, {"id": "oil_lub", "label": "% Oil/Lub", "section": "solidos", "type": "number", "calc": null}, {"id": "sol", "label": "% Sol", "section": "solidos", "type": "number", "calc": null}, {"id": "sg_average", "label": "SG Average", "section": "solidos", "type": "number", "calc": null}, {"id": "arena", "label": "% Arena", "section": "solidos", "type": "number", "calc": null}, {"id": "hthp", "label": "HTHP (cc/30min)", "section": "solidos", "type": "number", "calc": null}, {"id": "ppt_total", "label": "PPT Total", "section": "solidos", "type": "number", "calc": null}, {"id": "spurt_loss", "label": "Spurt Loss", "section": "solidos", "type": "number", "calc": null}, {"id": "ggt", "label": "GGT", "section": "solidos", "type": "number", "calc": null}, {"id": "al", "label": "Al+++", "section": "solidos", "type": "number", "calc": null}, {"id": "amine_excess", "label": "Amine Excess", "section": "solidos", "type": "number", "calc": null}, {"id": "coef_lubricidad", "label": "Coef. Lubricidad", "section": "solidos", "type": "number", "calc": null}, {"id": "psd_d10", "label": "PSD / D10", "section": "solidos", "type": "number", "calc": null}, {"id": "psd_d50", "label": "PSD / D50", "section": "solidos", "type": "number", "calc": null}, {"id": "psd_d90", "label": "PSD / D90", "section": "solidos", "type": "number", "calc": null}, {"id": "cst", "label": "CST (seg)", "section": "solidos", "type": "number", "calc": null}, {"id": "metal_shaving", "label": "Metal shaving (g/bbl)", "section": "solidos", "type": "number", "calc": null}, {"id": "owr", "label": "OWR (aceite/agua)", "section": "solidos", "type": "text", "calc": null}, {"id": "ppt_total_5", "label": "PPT Total 5 micrones (cc/30 min)", "section": "solidos", "type": "number", "calc": null}, {"id": "spurt_loss_5", "label": "Spurt Loss 5 micrones (cc)", "section": "solidos", "type": "number", "calc": null}, {"id": "ee", "label": "EE (V)", "section": "solidos", "type": "number", "calc": null}, {"id": "exceso_cal", "label": "Exceso de cal (lb/bbl)", "section": "solidos", "type": "number", "calc": null}, {"id": "cl_wps", "label": "Cl- WPS (mg/L)", "section": "solidos", "type": "number", "calc": null}, {"id": "cec", "label": "CEC", "section": "solidos", "type": "number", "calc": null}, {"id": "cloruro", "label": "Cloruro (mg/L)", "section": "solidos", "type": "number", "calc": null}, {"id": "mil_gel_bentonita", "label": "MIL-GEL / Bentonita (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "ben_ex", "label": "BEN-EX (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "xanplex_d_goma_xantica", "label": "Xanplex D / Goma Xantica (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "mil_pac_lv", "label": "MIL PAC LV (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "kem_seal", "label": "KEM-SEAL (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "biolose", "label": "BIOLOSE (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "permalose_ht", "label": "PERMALOSE HT (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "ligcon", "label": "LIGCON (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "sulfatrol", "label": "SULFATROL (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "lc_lube", "label": "LC-LUBE (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "chemtrol_x", "label": "CHEMTROL X (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "max_shield", "label": "MAX-SHIELD (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "max_shield_2", "label": "MAX-SHIELD (% v/v)", "section": "quimicos", "type": "number", "calc": "ratio"}, {"id": "shaleplex", "label": "SHALEPLEX (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "claytrol_xpr", "label": "CLAYTROL XPR (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "caustic_soda", "label": "Caustic Soda (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "lime", "label": "LIME (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "caco3_m1200", "label": "CaCO3 M1200 (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "caco3_m600", "label": "CaCO3 M600 (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "caco3_m325", "label": "CaCO3 M325 (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "caco3_m200", "label": "CaCO3 M200 (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "caco3_m_40_100", "label": "CaCO3 M 40-100 (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "caco3_m10_40", "label": "CaCO3 M10-40 (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "barite", "label": "BARITE (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "new_drill_lv", "label": "NEW-DRILL LV (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "cf_desco_ii", "label": "CF DESCO II (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "tera_rate", "label": "TERA-RATE (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "tera_rate_2", "label": "TERA-RATE (% v/v)", "section": "quimicos", "type": "number", "calc": "ratio"}, {"id": "lati_lube", "label": "LATI-LUBE (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "lati_lube_2", "label": "LATI-LUBE (% v/v)", "section": "quimicos", "type": "number", "calc": null}, {"id": "ld_9", "label": "LD-9 (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "lipcide_g_2", "label": "Lipcide G-2 (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "pronto_plug", "label": "Pronto Plug (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "lignito_total", "label": "LIGNITO TOTAL (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "antiespumante", "label": "Antiespumante (alcoholes/ácidos grasos) (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "grafito", "label": "Grafito (material obturante) (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "black_magic_sft", "label": "Black Magic SFT (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "rop_enhancer", "label": "ROP Enhancer (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "rop_enhancer_2", "label": "ROP Enhancer (% v/v)", "section": "quimicos", "type": "number", "calc": null}, {"id": "lubricante_de_origen_vegetal", "label": "Lubricante de Origen Vegetal (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "lubricante_de_origen_vegetal_2", "label": "Lubricante de Origen Vegetal (% v/v)", "section": "quimicos", "type": "number", "calc": null}, {"id": "cyfloc_1143", "label": "CYFLOC 1143 (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "chek_flow", "label": "CHEK FLOW (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "carbogel", "label": "CARBOGEL (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "carbogel_ii", "label": "CARBOGEL II (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "carbo_mul_ht", "label": "CARBO MUL HT (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "carbo_tec", "label": "CARBO TEC (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "carbotrol", "label": "CARBOTROL (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "gilsonita", "label": "GILSONITA (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "carbotrol_gilsonita", "label": "CARBOTROL / GILSONITA (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "delta_lift", "label": "DELTA LIFT (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "nano_shield", "label": "NANO SHIELD (ppb)", "section": "quimicos", "type": "number", "calc": null}, {"id": "perd_shaker", "label": "Vol. total perdido shaker (bbl)", "section": "perdidas", "type": "number", "calc": null}, {"id": "perd_mud_cleaner", "label": "Vol. total perdido mud cleaner (bbl)", "section": "perdidas", "type": "number", "calc": null}, {"id": "perd_centrifuga", "label": "Vol. total perdido centrífuga (bbl)", "section": "perdidas", "type": "number", "calc": null}, {"id": "perd_evaporacion", "label": "Pérdidas diarias por evaporación (bbl)", "section": "perdidas", "type": "number", "calc": null}, {"id": "perd_fondo", "label": "Pérdidas diarias en fondo - downhole (bbl)", "section": "perdidas", "type": "number", "calc": null}, {"id": "perd_viaje", "label": "Pérdidas en viaje - trip (bbl)", "section": "perdidas", "type": "number", "calc": null}, {"id": "perd_dewatering", "label": "Descargado / dewatering (bbl)", "section": "perdidas", "type": "number", "calc": null}, {"id": "perd_totales_diarias", "label": "Pérdidas totales diarias (bbl)", "section": "perdidas", "type": "number", "calc": "sum"}, {"id": "perd_totales_acum", "label": "Pérdidas totales acumuladas (bbl)", "section": "perdidas", "type": "number", "calc": "cum"}, {"id": "perd_total_seccion", "label": "Total pérdidas de la sección (bbl)", "section": "perdidas", "type": "number", "calc": null}, {"id": "total_well_losses", "label": "Total pérdidas del pozo - Total Well Losses (bbl)", "section": "perdidas", "type": "number", "calc": null}, {"id": "add_agua_industrial", "label": "Adición agua industrial (bbl)", "section": "adiciones", "type": "number", "calc": null}, {"id": "add_agua_reciclada", "label": "Adición agua reciclada (bbl)", "section": "adiciones", "type": "number", "calc": null}, {"id": "add_producto", "label": "Adición de producto (bbl)", "section": "adiciones", "type": "number", "calc": null}, {"id": "add_densificante", "label": "Adición material densificante (bbl)", "section": "adiciones", "type": "number", "calc": null}, {"id": "recycled_efluente", "label": "Recycled - Efluente secador de cortes (bbl)", "section": "adiciones", "type": "number", "calc": null}, {"id": "add_lodo", "label": "Adición de lodo (bbl)", "section": "adiciones", "type": "number", "calc": null}, {"id": "add_coesgen", "label": "Adición fluido base COESGEN (bbl)", "section": "adiciones", "type": "number", "calc": null}, {"id": "add_tdu", "label": "Adición fluido base TDU (bbl)", "section": "adiciones", "type": "number", "calc": null}, {"id": "add_otras", "label": "Otras adiciones (bbl)", "section": "adiciones", "type": "number", "calc": null}, {"id": "adiciones_diarias", "label": "Adiciones diarias (bbl)", "section": "adiciones", "type": "number", "calc": "sum"}, {"id": "volumen_final", "label": "Volumen final - ending volume (bbl)", "section": "adiciones", "type": "number", "calc": null}, {"id": "agua_reciclada_control", "label": "Agua reciclada - solo control (bbl)", "section": "adiciones", "type": "number", "calc": null}, {"id": "costo_diario_productos", "label": "Costo diario productos (US$)", "section": "costos", "type": "number", "calc": null}, {"id": "costo_acumulado_productos", "label": "Costo acumulado productos (US$)", "section": "costos", "type": "number", "calc": "cum"}, {"id": "costo_diario_ingenieria", "label": "Costo diario ingeniería (US$)", "section": "costos", "type": "number", "calc": null}, {"id": "costo_ingenieria_acumulado", "label": "Costo ingeniería acumulado (US$)", "section": "costos", "type": "number", "calc": null}, {"id": "costo_prod_ing_acumulado", "label": "Costo prod + ing. acumulado (US$)", "section": "costos", "type": "number", "calc": null}, {"id": "costo_total_diario", "label": "Costo total diario (US$)", "section": "costos", "type": "number", "calc": null}, {"id": "costo_total_acumulado_seccion", "label": "Costo total acumulado sección (US$)", "section": "costos", "type": "number", "calc": null}, {"id": "costo_total_acumulado_pozo", "label": "Costo total acumulado pozo (US$)", "section": "costos", "type": "number", "calc": null}, {"id": "cost_bbl_solo_productos", "label": "Cost/bbl - Solo productos (US$)", "section": "costos", "type": "number", "calc": null}, {"id": "cost_bbl_prod_ing", "label": "Cost/bbl - Prod + Ing (US$)", "section": "costos", "type": "number", "calc": null}, {"id": "cost_bbl_prod_ing_aloj", "label": "Cost/bbl - Prod+Ing+Aloj (US$)", "section": "costos", "type": "number", "calc": null}, {"id": "cost_bbl_prod_ing_aloj_transp", "label": "Cost/bbl - Prod+Ing+Aloj+Transp (US$)", "section": "costos", "type": "number", "calc": null}, {"id": "actual_bbl_ft", "label": "Actual bbl/ft", "section": "costos", "type": "number", "calc": null}, {"id": "cost_ft_prod", "label": "Cost/ft - Prod (US$)", "section": "costos", "type": "number", "calc": null}, {"id": "otros_costos", "label": "Otros costos diarios (US$)", "section": "costos", "type": "number", "calc": null}, {"id": "costo_transporte", "label": "Costo diario transporte (US$)", "section": "costos", "type": "number", "calc": null}, {"id": "costo_transporte_acum", "label": "Costo transporte acumulado (US$)", "section": "costos", "type": "number", "calc": "cum"}, {"id": "otros_costos_acum", "label": "Otros costos acumulados (US$)", "section": "costos", "type": "number", "calc": "cum"}], "sections": ["ident", "perf", "reo", "solidos", "quimicos", "perdidas", "adiciones", "costos"], "sectionMeta": {"ident": {"title": "Identificación del Reporte", "icon": "📍"}, "perf": {"title": "Parámetros de Perforación", "icon": "⚙️"}, "reo": {"title": "Reología del Lodo", "icon": "🧪"}, "solidos": {"title": "Sólidos y Propiedades Químicas", "icon": "🔬"}, "quimicos": {"title": "Productos Químicos y Dosificación", "icon": "🧴"}, "costos": {"title": "Costos", "icon": "💵"}, "perdidas": {"title": "Pérdidas de Volumen", "icon": "💧"}, "adiciones": {"title": "Adiciones y Volumen", "icon": "🛢️"}}, "clientesPozos": {"clientes": ["ECOPETROL", "PERENCO", "SIERRACOL"], "pozos": {"ECOPETROL": ["FLOREÑA N18", "FLOREÑA N18Z", "FLOREÑA N18Y", "FLOREÑA N18Y ST1", "FLOREÑA N18Y ST2", "FLOREÑA N18Y ST3", "FLOREÑA N18Y ST4", "FLOREÑA N18Y ST5", "FLOREÑA N18Y ST6", "FLOREÑA N18Y ST7", "LIRIA YZ10 ST1", "LIRIA YZ10 ST2", "LIRIA YZ10 ST3", "CAN 272", "CAN 272 Side Track"], "PERENCO": ["GUARILAQUE-W"], "SIERRACOL": ["CAÑO RONDON 26", "CARICARE 31", "CARICARE 32"]}}}</script>
 <script>
 (function(){
 "use strict";
@@ -424,7 +438,7 @@ var STATE = {
   loginEmail: '',
   dash: {
     cliente: '',
-    pozo: '',
+    pozos: [],
     seccion: '',
     depto: '',
     from: '',
@@ -444,7 +458,7 @@ var STATE = {
     records: [],
     loaded: false,
     filterCliente: '',
-    filterPozo: '',
+    filterPozos: [],
     from: '',
     to: '',
     search: '',
@@ -928,7 +942,7 @@ function getRecordsForDashPozo(){
   return STATE.hist.records.filter(function(r){
     var v = r.values||{};
     if(d.cliente && r.cliente!==d.cliente) return false;
-    if(d.pozo && r.pozo!==d.pozo) return false;
+    if(d.pozos && d.pozos.length && d.pozos.indexOf(r.pozo)<0) return false;
     if(d.seccion && normTxt(v.hole_section)!==d.seccion) return false;
     if(d.depto && normTxt(v.departamento)!==d.depto) return false;
     if(d.lodo && normTxt(v.tipo_lodo)!==d.lodo) return false;
@@ -988,6 +1002,8 @@ var DASH_COLORS = ['#1a9c7e','#e0a53d','#3b6fd8','#d9534f','#8e5bd6','#2bb3c0','
 var NEW_PROPS = ['metal_shaving','owr','ppt_total_5','spurt_loss_5','ee','exceso_cal','cl_wps','cec'];
 /* Productos de lodo base agua para la vista «Base agua». Agrega aquí los ids que defina el cliente. */
 var WATER_BASED_PRODUCTS = ['ligcon'];
+/* Productos de lodo base aceite para la vista «Base aceite». Agrega o quita ids según lo defina el cliente. */
+var OIL_BASED_PRODUCTS = ['carbogel','carbogel_ii','carbo_mul_ht','carbo_tec','carbotrol','gilsonita','carbotrol_gilsonita'];
 var DASH_COST_FIELDS = ['costo_diario_productos','costo_acumulado_productos','cost_bbl_solo_productos','cost_ft_prod'];
 
 function fieldLabel(fid){ var f = FIELD_BY_ID[fid]; return f ? f.label : fid; }
@@ -1051,9 +1067,32 @@ function wellSeries(recs, fid, mode){
   });
 }
 
+/* Lista desplegable con casillas para elegir varios pozos */
+function multiSelect(id, options, selected, allLabel){
+  selected = selected || [];
+  var lbl = !selected.length ? allLabel : (selected.length===1 ? selected[0] : selected.length+' pozos seleccionados');
+  var open = STATE.msOpen===id;
+  var html = '<div class="ms'+(open?' open':'')+'" id="'+id+'"><button type="button" class="ms-btn" data-action="ms-toggle" data-ms="'+id+'"><span>'+esc(lbl)+'</span><span class="ms-car">▾</span></button>';
+  if(open){
+    html += '<div class="ms-pop">' +
+      '<div class="ms-tools"><button type="button" data-action="ms-all" data-ms="'+id+'">Todos</button><button type="button" data-action="ms-none" data-ms="'+id+'">Ninguno</button></div>';
+    if(!options.length) html += '<div class="ms-empty">Sin pozos</div>';
+    options.forEach(function(o){
+      html += '<label class="ms-opt"><input type="checkbox" data-ms-opt="'+id+'" value="'+esc(o)+'"'+(selected.indexOf(o)>=0?' checked':'')+'><span>'+esc(o)+'</span></label>';
+    });
+    html += '</div>';
+  }
+  return html + '</div>';
+}
+function msTarget(id){ return id==='d-pozos' ? {obj:STATE.dash, key:'pozos', opts:function(){ return filterPozos(STATE.dash.cliente); }}
+                                             : {obj:STATE.hist, key:'filterPozos', opts:function(){ return filterPozos(STATE.hist.filterCliente); }}; }
+
 function chipRow(id, action, fids, active){
+  var cnt = {};
+  fids.forEach(function(fid){ var k = shortLabel(fid); cnt[k] = (cnt[k]||0) + 1; });
   return '<div class="chip-select" id="'+id+'">' + fids.map(function(fid){
-    return '<button class="chip-btn '+(active===fid?'active':'')+'" data-action="'+action+'" data-fid="'+fid+'">'+esc(shortLabel(fid))+'</button>';
+    var lbl = cnt[shortLabel(fid)] > 1 ? fieldLabel(fid) : shortLabel(fid);   // si el nombre se repite (ppb / % v/v), muestra la unidad
+    return '<button class="chip-btn '+(active===fid?'active':'')+'" data-action="'+action+'" data-fid="'+fid+'">'+esc(lbl)+'</button>';
   }).join('') + '</div>';
 }
 
@@ -1087,6 +1126,7 @@ function renderDashboard(){
   if(props.indexOf(STATE.dash.prop)<0) STATE.dash.prop = props[0];
   var prods = dashProductsWithData(recs);
   if(STATE.dash.prodSet==='agua') prods = prods.filter(function(fid){ return WATER_BASED_PRODUCTS.indexOf(fid)>=0; });
+  if(STATE.dash.prodSet==='aceite') prods = prods.filter(function(fid){ return OIL_BASED_PRODUCTS.indexOf(fid)>=0; });
   if(prods.length && prods.indexOf(STATE.dash.prod)<0) STATE.dash.prod = prods[0];
   if(DASH_COST_FIELDS.indexOf(STATE.dash.cost)<0) STATE.dash.cost = DASH_COST_FIELDS[0];
 
@@ -1096,13 +1136,13 @@ function renderDashboard(){
 
   var d = STATE.dash;
   var pozoOpts = filterPozos(d.cliente);
-  var hasDashFilters = d.cliente || d.pozo || d.seccion || d.depto || d.lodo || d.from || d.to;
+  var hasDashFilters = d.cliente || (d.pozos && d.pozos.length) || d.seccion || d.depto || d.lodo || d.from || d.to;
   html += '<div class="filters-card dash-filters">' +
     '<label class="grow">Sección<select id="d-seccion"><option value="">Todas</option>'+optList(distinctValues('hole_section'), d.seccion)+'</select></label>' +
     '<label class="grow">Departamento<select id="d-depto"><option value="">Todos</option>'+optList(distinctValues('departamento'), d.depto)+'</select></label>' +
     '<label class="grow">Tipo de lodo<select id="d-lodo"><option value="">Todos</option>'+optList(distinctValues('tipo_lodo'), d.lodo)+'</select></label>' +
     '<label class="grow">Cliente<select id="d-cliente"><option value="">Todos</option>'+optList(filterClientes(), d.cliente)+'</select></label>' +
-    '<label class="grow">Pozo<select id="d-pozo"><option value="">Todos</option>'+optList(pozoOpts, d.pozo)+'</select></label>' +
+    '<label class="grow">Pozo'+multiSelect('d-pozos', pozoOpts, d.pozos, 'Todos')+'</label>' +
     '<label>Desde<input type="date" id="d-from" value="'+esc(d.from)+'"></label>' +
     '<label>Hasta<input type="date" id="d-to" value="'+esc(d.to)+'"></label>' +
     (hasDashFilters ? '<button class="btn btn-ghost dash-clear" data-action="dash-clear">✕ Limpiar filtros</button>' : '') +
@@ -1128,22 +1168,24 @@ function renderDashboard(){
   html += chartCard('🧪','Peso del Lodo (MW)','Densidad reportada (ppg) '+vs('mw')+'.', axisToggle('mw'),'chart-mw', noData);
   html += chartCard('🔬','Propiedades Reológicas','Valor reportado '+vs('prop')+'. Elige la propiedad:', chipRow('chip-props','dash-prop',props,STATE.dash.prop) + axisToggle('prop'),'chart-prop', noData);
   var prodSetToggle = '<div class="chip-select" id="chip-prodset"><span style="font-size:11.5px;font-weight:700;color:var(--text-faint);align-self:center;margin-right:4px;">Productos:</span>' +
-    '<button class="chip-btn '+(STATE.dash.prodSet!=='agua'?'active':'')+'" data-action="dash-prodset" data-x="todos">Todos</button>' +
-    '<button class="chip-btn '+(STATE.dash.prodSet==='agua'?'active':'')+'" data-action="dash-prodset" data-x="agua">Base agua</button></div>';
+    '<button class="chip-btn '+(['agua','aceite'].indexOf(STATE.dash.prodSet)<0?'active':'')+'" data-action="dash-prodset" data-x="todos">Todos</button>' +
+    '<button class="chip-btn '+(STATE.dash.prodSet==='agua'?'active':'')+'" data-action="dash-prodset" data-x="agua">Base agua</button>' +
+    '<button class="chip-btn '+(STATE.dash.prodSet==='aceite'?'active':'')+'" data-action="dash-prodset" data-x="aceite">Base aceite</button></div>';
   html += chartCard('🧴','Dosificación de Productos','Dosificación reportada '+vs('prod')+'. Solo aparecen los productos con datos en los filtros actuales:',
     prodSetToggle + (prods.length ? chipRow('chip-prods','dash-prod',prods,STATE.dash.prod) : '') + axisToggle('prod'), 'chart-prod',
-    noData || (prods.length ? '' : (STATE.dash.prodSet==='agua' ? 'Ningún registro filtrado tiene dosificación de productos base agua.' : 'Ningún registro filtrado tiene dosificación de productos.')));
+    noData || (prods.length ? '' : (STATE.dash.prodSet==='agua' ? 'Ningún registro filtrado tiene dosificación de productos base agua.' : (STATE.dash.prodSet==='aceite' ? 'Ningún registro filtrado tiene dosificación de productos base aceite.' : 'Ningún registro filtrado tiene dosificación de productos.'))));
   html += chartCard('💧','Pérdidas de Volumen','Pérdidas totales diarias (bbl) '+vs('loss')+'.', axisToggle('loss'), 'chart-loss', noData);
   if(['dia','fecha'].indexOf(STATE.dash.costX)<0) STATE.dash.costX = 'dia';
   var costXToggle = '<div class="chip-select" id="chip-costx" style="margin-top:-4px;"><span style="font-size:11.5px;font-weight:700;color:var(--text-faint);align-self:center;margin-right:4px;">Eje X:</span>' +
     '<button class="chip-btn '+(STATE.dash.costX==='dia'?'active':'')+'" data-action="dash-costx" data-x="dia">Días de operación</button>' +
     '<button class="chip-btn '+(STATE.dash.costX==='fecha'?'active':'')+'" data-action="dash-costx" data-x="fecha">Fecha</button></div>';
   html += chartCard('💵','Costos de Producto','Costo reportado (US$) por día, en el orden de los reportes. Elige el indicador:', chipRow('chip-costs','dash-cost',DASH_COST_FIELDS,STATE.dash.cost) + costXToggle,'chart-cost', noData);
-  if(['dia','fecha'].indexOf(STATE.dash.cumX)<0) STATE.dash.cumX = 'dia';
+  if(['dia','fecha','depth'].indexOf(STATE.dash.cumX)<0) STATE.dash.cumX = 'dia';
   var cumXToggle = '<div class="chip-select" id="chip-cumx"><span style="font-size:11.5px;font-weight:700;color:var(--text-faint);align-self:center;margin-right:4px;">Eje X:</span>' +
     '<button class="chip-btn '+(STATE.dash.cumX==='dia'?'active':'')+'" data-action="dash-cumx" data-x="dia">Días de operación</button>' +
-    '<button class="chip-btn '+(STATE.dash.cumX==='fecha'?'active':'')+'" data-action="dash-cumx" data-x="fecha">Fecha</button></div>';
-  html += chartCard('📈','Costos Acumulados','Costo acumulado de productos (línea continua) y costo total acumulado del pozo (línea punteada), en US$ por día.', cumXToggle, 'chart-cumcost', noData);
+    '<button class="chip-btn '+(STATE.dash.cumX==='fecha'?'active':'')+'" data-action="dash-cumx" data-x="fecha">Fecha</button>' +
+    '<button class="chip-btn '+(STATE.dash.cumX==='depth'?'active':'')+'" data-action="dash-cumx" data-x="depth">Profundidad</button></div>';
+  html += chartCard('📈','Costos Acumulados','Costo acumulado de productos (línea continua) y costo total acumulado del pozo (línea punteada), en US$, '+(STATE.dash.cumX==='depth' ? 'por profundidad (MD ft).' : 'por día.'), cumXToggle.replace('Eje X:', STATE.dash.cumX==='depth' ? 'Ver contra:' : 'Eje X:'), 'chart-cumcost', noData);
 
   return html;
 }
@@ -1230,6 +1272,30 @@ function cumCostChart(canvasId, key, recs, theme, mode){
   prod.forEach(function(sr){ sr.borderColor = sr.backgroundColor = colorOf[sr.fullLabel]; sr.label = sr.label+' · productos'; sr.kind = 'Costo acumulado productos'; });
   tot.forEach(function(sr){ sr.borderColor = sr.backgroundColor = colorOf[sr.fullLabel]; sr.borderDash = [6,4]; sr.label = sr.label+' · total pozo'; sr.kind = 'Costo total acumulado pozo'; });
   var series = prod.concat(tot);
+  var money = function(v){ return '$'+Number(v).toLocaleString('es-CO'); };
+  if(mode==='depth'){                       // profundidad en el eje Y, costo acumulado en el eje X
+    try{
+      DASH_CHARTS[key] = new Chart(canvas, {
+        type: 'line', data: { datasets: series },
+        options: {
+          responsive:true, maintainAspectRatio:false, indexAxis:'y',
+          interaction:{ mode:'nearest', intersect:false },
+          scales:{
+            x:{ type:'linear', position:'top', beginAtZero:true, title:{display:true, text:'Costo acumulado (US$)'}, grid:{color:theme.grid}, ticks:{ callback: money } },
+            y:{ type:'linear', reverse:true, title:{display:true, text:'Profundidad MD (ft)'}, grid:{color:theme.grid} }
+          },
+          plugins:{
+            legend:{ display: series.length>0, position:'bottom', labels:{ boxWidth:22, boxHeight:2, padding:10 } },
+            tooltip:{ callbacks:{
+              title:function(items){ return items.length ? items[0].dataset.fullLabel : ''; },
+              label:function(it){ var p = it.raw||{}; return it.dataset.kind+': '+fmtUSD(it.parsed.x)+'  ·  MD '+it.parsed.y.toLocaleString('es-CO')+' ft ('+fmtDate(p.fecha)+')'; }
+            } }
+          }
+        }
+      });
+    }catch(e){ console.error(canvasId+' error', e); }
+    return;
+  }
   try{
     DASH_CHARTS[key] = new Chart(canvas, {
       type: 'line',
@@ -1292,15 +1358,13 @@ function renderHistorial(){
     filterClientes().map(function(c){ return '<option value="'+esc(c)+'" '+(STATE.hist.filterCliente===c?'selected':'')+'>'+esc(c)+'</option>'; }).join('') +
     '</select>';
   var pozoOpts = filterPozos(STATE.hist.filterCliente);
-  html += '<select class="grow" id="f-pozo"><option value="">Todos los pozos</option>' +
-    pozoOpts.map(function(p){ return '<option value="'+esc(p)+'" '+(STATE.hist.filterPozo===p?'selected':'')+'>'+esc(p)+'</option>'; }).join('') +
-    '</select>';
+  html += '<div class="grow">'+multiSelect('f-pozos', pozoOpts, STATE.hist.filterPozos, 'Todos los pozos')+'</div>';
   html += '<input type="date" id="f-from" value="'+esc(STATE.hist.from)+'" title="Desde">';
   html += '<input type="date" id="f-to" value="'+esc(STATE.hist.to)+'" title="Hasta">';
   html += '<input class="grow" id="f-search" placeholder="Buscar formación, hole section…" value="'+esc(STATE.hist.search)+'">';
   html += '</div>';
 
-  var hasFilters = STATE.hist.filterCliente || STATE.hist.filterPozo || STATE.hist.from || STATE.hist.to || STATE.hist.search;
+  var hasFilters = STATE.hist.filterCliente || STATE.hist.filterPozos.length || STATE.hist.from || STATE.hist.to || STATE.hist.search;
   html += '<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;">' +
     '<span style="font-size:12.5px;color:var(--text-faint);font-weight:600;">'+recs.length+' registro'+(recs.length!==1?'s':'')+(hasFilters?' (filtrados)':' (todos)')+'</span>' +
     '<div style="display:flex;gap:8px;">' +
@@ -1352,7 +1416,7 @@ function getFilteredRecords(){
   var recs = STATE.hist.records.slice();
   var h = STATE.hist;
   if(h.filterCliente) recs = recs.filter(function(r){ return r.cliente===h.filterCliente; });
-  if(h.filterPozo) recs = recs.filter(function(r){ return r.pozo===h.filterPozo; });
+  if(h.filterPozos && h.filterPozos.length) recs = recs.filter(function(r){ return h.filterPozos.indexOf(r.pozo)>=0; });
   if(h.from) recs = recs.filter(function(r){ return (r.values.fecha||'') >= h.from; });
   if(h.to) recs = recs.filter(function(r){ return (r.values.fecha||'') <= h.to; });
   if(h.search.trim()){
@@ -1573,7 +1637,7 @@ function exportXlsx(){
   var recs = getFilteredRecords();
   if(recs.length===0){ showToast('No hay registros para exportar', 'err'); return; }
   if(typeof XLSX === 'undefined'){ showToast('Librería de exportación no disponible', 'err'); return; }
-  var headers = ['Cliente','Pozo'].concat(FIELDS.map(function(f){ return f.label; }));
+  var headers = ['Cliente','Pozo'].concat(orderedFields().map(function(f){ return f.label; }));
   var rows = [headers];
   // Orden pensado para graficar en Excel: por cliente, pozo, fecha y profundidad
   recs = recs.slice().sort(function(a,b){
@@ -1586,7 +1650,7 @@ function exportXlsx(){
   recs.forEach(function(r){
     var row = [r.cliente, r.pozo];
     var v = r.values||{};
-    FIELDS.forEach(function(f){
+    orderedFields().forEach(function(f){
       var raw = v[f.id];
       if(raw===undefined || raw===null || raw===''){ row.push(''); return; }
       if(f.type==='number'){
@@ -2019,6 +2083,9 @@ function mapHeader(h){
   if(!raw) return null;
   var e = IMP_HEADER_MAP.exact[raw.toLowerCase()];
   if(e) return e;
+  // nombres de columna de la base de pozos del cliente (ej. «BIO-LOSE», «SODA CAUSTICA»)
+  var rl = raw.replace(/\s+/g,' ').toLowerCase();
+  for(var bn in BASE_HEADER_ALIASES){ if(bn.replace(/\s+/g,' ').trim().toLowerCase()===rl) return BASE_HEADER_ALIASES[bn]; }
   var n = hdrNorm(raw);
   if(n==='cliente' || n==='clientes') return 'cliente';
   if(n==='pozo' || n==='pozos' || n==='well') return 'pozo';
@@ -2222,9 +2289,20 @@ function confirmImport(){
   next(0);
 }
 
+/* Orden de columnas de la base de pozos del cliente (archivo «BASE POZOS CARPETA»).
+   Los campos del aplicativo que no están en esa base van al final, en el orden del formulario. */
+var TEMPLATE_ORDER = ["departamento", "municipio", "hole_section", "tipo_lodo", "formacion", "fecha", "hole_depth", "bit_depth", "inclinacion", "temp_flow_line", "temp_fondo", "tipo_broca", "rop", "caudal", "density", "r600", "r300", "r200", "r100", "r6", "r3", "ys_yield_stress", "pv_plastic_viscosity", "yp_yield_point", "gel_10", "gel_10_2", "gel_30", "api", "ph", "mbt", "metal_shaving", "drilled_solids", "lgs", "hgs", "h2o", "oil_lub", "sol", "owr", "sg_average", "arena", "hthp", "ppt_total", "spurt_loss", "ppt_total_5", "spurt_loss_5", "ee", "exceso_cal", "cl_wps", "coef_lubricidad", "amine_excess", "psd_d10", "psd_d50", "psd_d90", "cec", "mil_gel_bentonita", "xanplex_d_goma_xantica", "mil_pac_lv", "kem_seal", "biolose", "caustic_soda", "ligcon", "sulfatrol", "cyfloc_1143", "claytrol_xpr", "tera_rate", "tera_rate_2", "max_shield", "max_shield_2", "shaleplex", "chek_flow", "barite", "cloruro", "cf_desco_ii", "lati_lube", "lati_lube_2", "ld_9", "carbogel", "carbogel_ii", "carbo_mul_ht", "carbo_tec", "carbotrol", "gilsonita", "carbotrol_gilsonita", "delta_lift", "caco3_m10_40", "caco3_m325", "caco3_m200", "caco3_m_40_100", "lc_lube", "lime", "nano_shield", "perd_shaker", "perd_mud_cleaner", "perd_centrifuga", "perd_totales_acum", "perd_evaporacion", "perd_fondo", "perd_viaje", "perd_dewatering", "perd_totales_diarias", "add_agua_industrial", "add_agua_reciclada", "add_producto", "add_densificante", "recycled_efluente", "add_lodo", "add_coesgen", "add_tdu", "add_otras", "adiciones_diarias", "volumen_final", "agua_reciclada_control", "costo_diario_productos", "otros_costos", "costo_diario_ingenieria", "costo_transporte", "costo_total_diario", "perd_total_seccion", "total_well_losses", "costo_ingenieria_acumulado", "costo_prod_ing_acumulado", "costo_transporte_acum", "otros_costos_acum", "costo_total_acumulado_seccion", "costo_acumulado_productos", "costo_total_acumulado_pozo", "cost_bbl_solo_productos"];
+var BASE_HEADER_ALIASES = {"DEPARTAMENTO": "departamento", "MUNICIPIO": "municipio", "Hole Section": "hole_section", "TIPO DE LODO": "tipo_lodo", "Formacion": "formacion", "Fecha": "fecha", "Hole Depth": "hole_depth", "Bit depth": "bit_depth", "Inclinacion": "inclinacion", "Temp Flow Line": "temp_flow_line", "Temp Fondo": "temp_fondo", "TIPO DE BROCA": "tipo_broca", "ROPav (Ft/hr)": "rop", "FLUJO GPM": "caudal", "Density": "density", "R600": "r600", "R300": "r300", "R200": "r200", "R100": "r100", "R6": "r6", "R3": "r3", "YS (lb/100ft^2)": "ys_yield_stress", "PV (cp)": "pv_plastic_viscosity", "YP (lb/100ft^2)": "yp_yield_point", "GEL 10''": "gel_10", "GEL 10'": "gel_10_2", "GEL 30'": "gel_30", "API, ml": "api", "pH": "ph", "MBT (lb/bbl)": "mbt", "METAL SHAVING (g/bbl)": "metal_shaving", "Drilled solids": "drilled_solids", "% LGS": "lgs", "%HGS": "hgs", "%H2O": "h2o", "%Oil/Lub": "oil_lub", "%Sol": "sol", "OWR": "owr", "SG Average": "sg_average", "% Arena": "arena", "HTHP cc/30min": "hthp", "PPT Total  35 Micrones (cc/30 min)": "ppt_total", "Spurt Loss  35 Micrones": "spurt_loss", "PPT Total  5 Micrones (cc/30 min)": "ppt_total_5", "Spurt Loss  5 Micrones": "spurt_loss_5", "EE (v)": "ee", "EXCESO CAL (lb/bbl)": "exceso_cal", "Cl- WPS (mg/L)": "cl_wps", "Coef Lubricidad": "coef_lubricidad", "Amine Excess": "amine_excess", "PSD / D10": "psd_d10", "PSD / D50": "psd_d50", "PSD / D90": "psd_d90", "CEC": "cec", "MIL-GEL / Bentonita": "mil_gel_bentonita", "Xanplex D / Goma Xantica": "xanplex_d_goma_xantica", "MIL PAC LV": "mil_pac_lv", "KEM - SEAL  ppb": "kem_seal", "BIO-LOSE": "biolose", "SODA CAUSTICA": "caustic_soda", "LIGCON": "ligcon", "SULFATROL": "sulfatrol", "MIL GEL": "mil_gel_bentonita", "XANPLEX D": "xanplex_d_goma_xantica", "CYFLOC 1143": "cyfloc_1143", "CLAY - TROL": "claytrol_xpr", "TERA-RATE ppb": "tera_rate", "TERA-RATE % v/v": "tera_rate_2", "MAX-SHIELD ppb": "max_shield", "MAX-SHIELD % v/v": "max_shield_2", "SHALEPLEX": "shaleplex", "CLAYTROL XPR": "claytrol_xpr", "CHEK FLOW ppb": "chek_flow", "BARITE": "barite", "SHALE-PLEX ppb": "shaleplex", "Cloruro": "cloruro", "CF DESCO II ppb": "cf_desco_ii", "LATI-LUBE": "lati_lube", "LATI-LUBE % v/v": "lati_lube_2", "LD-9 ppb": "ld_9", "MIL - PAC LV": "mil_pac_lv", "LIGCON ppb": "ligcon", "CHEKFLOW": "chek_flow", "SULFA-TROL": "sulfatrol", "CARBOGEL": "carbogel", "CARBOGEL II": "carbogel_ii", "CARBO MUL HT": "carbo_mul_ht", "CARBO TEC": "carbo_tec", "CARBOTROL": "carbotrol", "GILSONITA": "gilsonita", "CARBOTROL / GILSONITA": "carbotrol_gilsonita", "DELTA LIFT": "delta_lift", "CaCO3 M10-40": "caco3_m10_40", "CaCo3 M325": "caco3_m325", "CaCO3 M200": "caco3_m200", "CaCO3 M 40-100": "caco3_m_40_100", "LC LUBE": "lc_lube", "LIME": "lime", "NANO SHIELD": "nano_shield", "(Vol total lost bbl ) shaker": "perd_shaker", "(Vol total lost bbl ) mud cleaner": "perd_mud_cleaner", "(Vol total lost bbl ) centrigufa": "perd_centrifuga", "Total Losses bbl": "perd_totales_acum", "Daily Evaporation losses": "perd_evaporacion", "Daily Downhole losses": "perd_fondo", "Trip losses": "perd_viaje", "Discharged /Dewatering": "perd_dewatering", "Daily Total Losses": "perd_totales_diarias", "Water Industrial Addition": "add_agua_industrial", "Water Recycled Addition": "add_agua_reciclada", "Product Addition": "add_producto", "Weight Materials Addition": "add_densificante", "Recycled - Efluente Secador Cortes": "recycled_efluente", "Mud Addition": "add_lodo", "Base Fluid (COESGEN) Addition": "add_coesgen", "Base Fluid (TDU) Addition": "add_tdu", "Other Addition": "add_otras", "Daily Additions": "adiciones_diarias", "Ending Volumen": "volumen_final", "Agua Reciclada - Solo Control": "agua_reciclada_control", "Costo Diario Productos (US$)": "costo_diario_productos", "otros costos (US$)": "otros_costos", "Costo diario Ingeniería(US$)": "costo_diario_ingenieria", "Costo Diario Transporte (US$)": "costo_transporte", "Costo Total Diario (US$)": "costo_total_diario", "Total Section Losses": "perd_total_seccion", "Total Well Losses": "total_well_losses", "Costo Ingeniería acumulado (US$)": "costo_ingenieria_acumulado", "Costo Prod + Ing. + Floc Acumulado": "costo_prod_ing_acumulado", "CostoTransporte acumulado (US$)": "costo_transporte_acum", "Costo total costos(US$)": "otros_costos_acum", "Costo Total Acumulado Sección (US$)": "costo_total_acumulado_seccion", "Costo Acumulado productos (US$)": "costo_acumulado_productos", "Costo Total Acumulado Pozo (US$)": "costo_total_acumulado_pozo", "Actual Cost/bbl (US$) Solo Productos": "cost_bbl_solo_productos"};
+function orderedFields(){
+  var seen = {}, out = [];
+  TEMPLATE_ORDER.forEach(function(id){ if(FIELD_BY_ID[id] && !seen[id]){ seen[id]=1; out.push(FIELD_BY_ID[id]); } });
+  FIELDS.forEach(function(f){ if(!seen[f.id]){ seen[f.id]=1; out.push(f); } });
+  return out;
+}
+
 function downloadTemplate(){
   if(typeof XLSX==='undefined'){ showToast('Librería de Excel no disponible', 'err'); return; }
-  var headers = ['Cliente','Pozo'].concat(FIELDS.map(function(f){ return f.label; }));
+  var headers = ['Cliente','Pozo'].concat(orderedFields().map(function(f){ return f.label; }));
   var ws = XLSX.utils.aoa_to_sheet([headers]);
   ws['!cols'] = headers.map(function(h){ return {wch: Math.max(12, Math.min(28, h.length+2))}; });
   ws['!freeze'] = {xSplit:2, ySplit:1};
@@ -2240,7 +2318,9 @@ function downloadTemplate(){
     ['4. Valores numéricos: usa punto o coma decimal (10.5 o 10,5). Deja vacías las celdas sin dato.'],
     ['5. PV, YP y YS se calculan solos a partir de las lecturas R600, R300, R6 y R3 si los dejas vacíos.'],
     ['6. Un archivo exportado desde la pestaña Registro también se puede volver a importar.'],
-    ['7. Las filas con un pozo y fecha que ya existen en la plataforma se omiten para evitar duplicados.']
+    ['7. Las filas con un pozo y fecha que ya existen en la plataforma se omiten para evitar duplicados.'],
+    ['8. Las columnas siguen el orden de la base de pozos; al final están los campos del aplicativo que no aparecen en esa base.'],
+    ['9. Los campos calculados (pérdidas y adiciones diarias, acumulados y % v/v) pueden dejarse vacíos: la app los calcula.']
   ];
   var ws3 = XLSX.utils.aoa_to_sheet(ins); ws3['!cols'] = [{wch:110}];
   var wb = XLSX.utils.book_new();
@@ -2339,6 +2419,18 @@ function attachImportEvents(){
 
 /* ---------------- events ---------------- */
 function attachEvents(){
+  root.querySelectorAll('input[data-ms-opt]').forEach(function(cb){
+    cb.addEventListener('change', function(e){
+      var t = msTarget(cb.getAttribute('data-ms-opt'));
+      var arr = (t.obj[t.key] || []).slice(), v = cb.value, i = arr.indexOf(v);
+      if(cb.checked && i<0) arr.push(v); if(!cb.checked && i>=0) arr.splice(i,1);
+      t.obj[t.key] = arr;
+      if(t.key==='filterPozos') STATE.hist.showN = 100;
+      var sc = (document.querySelector('.ms-pop')||{}).scrollTop || 0;
+      renderAll();
+      var pop = document.querySelector('.ms-pop'); if(pop) pop.scrollTop = sc;
+    });
+  });
   attachCatalogEvents();
   attachImportEvents();
   ['login-email','login-pass'].forEach(function(id){
@@ -2364,12 +2456,12 @@ function attachEvents(){
       var el = document.getElementById('quim-search'); if(el){ el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
     });
   }
-  [['d-seccion','seccion'],['d-depto','depto'],['d-lodo','lodo'],['d-cliente','cliente'],['d-pozo','pozo'],['d-from','from'],['d-to','to']].forEach(function(pair){
+  [['d-seccion','seccion'],['d-depto','depto'],['d-lodo','lodo'],['d-cliente','cliente'],['d-from','from'],['d-to','to']].forEach(function(pair){
     var el = document.getElementById(pair[0]);
     if(!el) return;
     el.addEventListener('change', function(e){
       STATE.dash[pair[1]] = e.target.value || '';
-      if(pair[1]==='cliente' && STATE.dash.pozo && STATE.dash.cliente && filterPozos(STATE.dash.cliente).indexOf(STATE.dash.pozo)<0) STATE.dash.pozo='';
+      if(pair[1]==='cliente' && STATE.dash.cliente){ var okp = filterPozos(STATE.dash.cliente); STATE.dash.pozos = (STATE.dash.pozos||[]).filter(function(x){ return okp.indexOf(x)>=0; }); }
       renderAll();
     });
   });
@@ -2392,13 +2484,12 @@ function attachEvents(){
       saveDraft();
     });
   });
-  ['f-cliente','f-pozo','f-from','f-to','f-search'].forEach(function(id){
+  ['f-cliente','f-from','f-to','f-search'].forEach(function(id){
     var el = document.getElementById(id);
     if(!el) return;
     var ev = (id==='f-search') ? 'input' : 'change';
     el.addEventListener(ev, function(e){
-      if(id==='f-cliente'){ STATE.hist.filterCliente = e.target.value; STATE.hist.filterPozo=''; }
-      if(id==='f-pozo'){ STATE.hist.filterPozo = e.target.value; }
+      if(id==='f-cliente'){ STATE.hist.filterCliente = e.target.value; STATE.hist.filterPozos=[]; }
       if(id==='f-from'){ STATE.hist.from = e.target.value; }
       if(id==='f-to'){ STATE.hist.to = e.target.value; }
       if(id==='f-search'){ STATE.hist.search = e.target.value; }
@@ -2448,7 +2539,7 @@ function onAction(e){
       renderAll();
       break;
     case 'dash-clear':
-      STATE.dash.cliente=''; STATE.dash.pozo=''; STATE.dash.seccion=''; STATE.dash.depto=''; STATE.dash.lodo=''; STATE.dash.from=''; STATE.dash.to='';
+      STATE.dash.cliente=''; STATE.dash.pozos=[]; STATE.dash.seccion=''; STATE.dash.depto=''; STATE.dash.lodo=''; STATE.dash.from=''; STATE.dash.to='';
       renderAll();
       break;
     case 'dash-prod':
@@ -2461,6 +2552,18 @@ function onAction(e){
       break;
     case 'dash-axis':
       STATE.dash.axis[el.getAttribute('data-k')] = el.getAttribute('data-x');
+      renderAll();
+      break;
+    case 'ms-toggle':
+      var mid = el.getAttribute('data-ms');
+      STATE.msOpen = (STATE.msOpen===mid) ? null : mid;
+      renderAll();
+      break;
+    case 'ms-all':
+    case 'ms-none':
+      var t = msTarget(el.getAttribute('data-ms'));
+      t.obj[t.key] = action==='ms-all' ? t.opts().slice() : [];
+      if(t.key==='filterPozos') STATE.hist.showN = 100;
       renderAll();
       break;
     case 'dash-prodset':
@@ -2532,7 +2635,7 @@ function onAction(e){
       break;
     case 'clear-filters':
       STATE.hist.showN = 100;
-      STATE.hist.filterCliente=''; STATE.hist.filterPozo=''; STATE.hist.from=''; STATE.hist.to=''; STATE.hist.search='';
+      STATE.hist.filterCliente=''; STATE.hist.filterPozos=[]; STATE.hist.from=''; STATE.hist.to=''; STATE.hist.search='';
       renderAll();
       break;
     case 'view-record':
@@ -2557,7 +2660,10 @@ document.addEventListener('click', function(e){
   if(t.closest && t.closest('[data-action="close-modal"]')){ closeModal(); }
 });
 document.addEventListener('keydown', function(e){
-  if(e.key==='Escape') closeModal();
+  if(e.key==='Escape'){ closeModal(); if(STATE.msOpen){ STATE.msOpen=null; renderAll(); } }
+});
+document.addEventListener('mousedown', function(e){
+  if(STATE.msOpen && !(e.target.closest && e.target.closest('.ms'))){ STATE.msOpen = null; renderAll(); }
 });
 
 /* ---------------- init ---------------- */
