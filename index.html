@@ -1000,8 +1000,8 @@ function findBand(bandArr, md){
 /* ---------- DASHBOARD: valores reales por pozo (líneas), sin plan ---------- */
 var DASH_COLORS = ['#1a9c7e','#e0a53d','#3b6fd8','#d9534f','#8e5bd6','#2bb3c0','#c77d2e','#6f8f2a','#d6589a','#6b7a8f'];
 var NEW_PROPS = ['metal_shaving','owr','ppt_total_5','spurt_loss_5','ee','exceso_cal','cl_wps','cec'];
-/* Productos de lodo base agua para la vista «Base agua». Agrega aquí los ids que defina el cliente. */
-var WATER_BASED_PRODUCTS = ['ligcon'];
+/* «Base agua» = todos los productos de dosificación que NO están en la lista de base aceite. */
+var WATER_BASED_PRODUCTS = null;
 /* Productos de lodo base aceite para la vista «Base aceite». Agrega o quita ids según lo defina el cliente. */
 var OIL_BASED_PRODUCTS = ['carbogel','carbogel_ii','carbo_mul_ht','carbo_tec','carbotrol','gilsonita','carbotrol_gilsonita'];
 var DASH_COST_FIELDS = ['costo_diario_productos','costo_acumulado_productos','cost_bbl_solo_productos','cost_ft_prod'];
@@ -1125,7 +1125,7 @@ function renderDashboard(){
   var props = Object.keys(PLAN_DATA.propiedades).concat(NEW_PROPS);
   if(props.indexOf(STATE.dash.prop)<0) STATE.dash.prop = props[0];
   var prods = dashProductsWithData(recs);
-  if(STATE.dash.prodSet==='agua') prods = prods.filter(function(fid){ return WATER_BASED_PRODUCTS.indexOf(fid)>=0; });
+  if(STATE.dash.prodSet==='agua') prods = prods.filter(function(fid){ return OIL_BASED_PRODUCTS.indexOf(fid)<0; });
   if(STATE.dash.prodSet==='aceite') prods = prods.filter(function(fid){ return OIL_BASED_PRODUCTS.indexOf(fid)>=0; });
   if(prods.length && prods.indexOf(STATE.dash.prod)<0) STATE.dash.prod = prods[0];
   if(DASH_COST_FIELDS.indexOf(STATE.dash.cost)<0) STATE.dash.cost = DASH_COST_FIELDS[0];
