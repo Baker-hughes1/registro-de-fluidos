@@ -1067,6 +1067,72 @@ function wellSeries(recs, fid, mode){
   });
 }
 
+/* Límites por propiedad (campos «Min/Max» del formulario). En el dashboard se dibujan como una
+   banda sombreada por pozo; si solo hay máximo, la banda va desde 0 hasta el máximo.
+   «target» = valor programado (línea punteada), ej. Densidad Programada. */
+var PROP_LIMITS = {
+  density:              { target:'densidad_programada' },
+  ys_yield_stress:      { min:'ys_min',  max:'ys_max' },
+  pv_plastic_viscosity: { max:'pv_max' },
+  yp_yield_point:       { min:'yp_min',  max:'yp_max' },
+  api:                  { max:'api_max' },
+  ph:                   { min:'ph_min',  max:'ph_max' },
+  mbt:                  { max:'mbt_max' },
+  hthp:                 { max:'hthp_max' },
+  cl_wps:               { min:'wps_min', max:'wps_max' }
+};
+function hexA(hex, a){ var h = hex.replace('#',''); return 'rgba('+parseInt(h.substr(0,2),16)+','+parseInt(h.substr(2,2),16)+','+parseInt(h.substr(4,2),16)+','+a+')'; }
+/* Agrega a «series» (líneas por pozo) la banda mín–máx y/o la línea programada de cada pozo */
+function addLimitSeries(series, recs, fid, mode){
+  var lim = PROP_LIMITS[fid];
+  if(!lim) return series;
+  var colorOf = {}; series.forEach(function(sr){ colorOf[sr.fullLabel] = sr.borderColor; });
+  var byWell = {};
+  recs.slice().sort(reportOrder).forEach(function(r){
+    var v = r.values||{};
+    var key = (r.cliente||'') + ' · ' + (r.pozo||'');
+    var pos;
+    if(mode==='depth'){ pos = numField(v.hole_depth,'hole_depth'); } else { pos = dayNum(v.fecha); }
+    if(pos===null) return;
+    var w = byWell[key] = byWell[key] || {band:[], target:[]};
+    if(lim.min || lim.max){
+      var lo = lim.min ? numField(v[lim.min], lim.min) : 0;
+      var hi = lim.max ? numField(v[lim.max], lim.max) : null;
+      if(lo!==null && hi!==null) w.band.push({pos:pos, lo:lo, hi:hi, fecha:v.fecha});
+    }
+    if(lim.target){ var t = numField(v[lim.target], lim.target); if(t!==null) w.target.push({pos:pos, val:t, fecha:v.fecha}); }
+  });
+  var pt = function(pos, val, fecha){ return mode==='depth' ? {x:val, y:pos, fecha:fecha} : {x:pos, y:val, fecha:fecha}; };
+  var extra = [];
+  Object.keys(byWell).sort(function(a,b){ return a.localeCompare(b,'es',{numeric:true}); }).forEach(function(k){
+    if(!colorOf[k]) colorOf[k] = DASH_COLORS[Object.keys(colorOf).length % DASH_COLORS.length];
+    var c = colorOf[k], w = byWell[k], name = k.split(' · ')[1] || k;
+    if(w.band.length){
+      var rng = lim.min ? 'mín–máx' : 'máx';
+      extra.push({ label:name+' · límite inf', fullLabel:k, limitKind:'Límite mínimo', isLower:true,
+        data:w.band.map(function(b){ return pt(b.pos, b.lo, b.fecha); }),
+        borderColor:hexA(c,.55), backgroundColor:'transparent', borderWidth: lim.min?1:0, borderDash:[4,3],
+        pointRadius:0, pointHoverRadius:3, pointHitRadius:6, tension:0, fill:false, spanGaps:true, order:10 });
+      extra.push({ label:name+' · rango '+rng, fullLabel:k, limitKind:'Límite máximo',
+        data:w.band.map(function(b){ return pt(b.pos, b.hi, b.fecha); }),
+        borderColor:hexA(c,.55), backgroundColor:hexA(c,.16), borderWidth:1, borderDash:[4,3],
+        pointRadius:0, pointHoverRadius:3, pointHitRadius:6, tension:0, fill:'-1', spanGaps:true, order:10 });
+    }
+    if(w.target.length){
+      extra.push({ label:name+' · programada', fullLabel:k, limitKind:'Programada',
+        data:w.target.map(function(b){ return pt(b.pos, b.val, b.fecha); }),
+        borderColor:c, backgroundColor:c, borderWidth:1.6, borderDash:[7,4],
+        pointRadius:0, pointHoverRadius:3, pointHitRadius:6, tension:0, fill:false, spanGaps:true, order:5 });
+    }
+  });
+  return series.concat(extra);
+}
+function hasLimitsText(fid){
+  var lim = PROP_LIMITS[fid]; if(!lim) return '';
+  if(lim.target) return ' La línea punteada es la densidad programada.';
+  return lim.min ? ' La banda sombreada es el rango mínimo–máximo reportado.' : ' La banda sombreada va de 0 al máximo reportado.';
+}
+
 /* Lista desplegable con casillas para elegir varios pozos */
 function multiSelect(id, options, selected, allLabel){
   selected = selected || [];
@@ -1165,8 +1231,8 @@ function renderDashboard(){
       '<button class="chip-btn '+(ax[k]==='fecha'?'active':'')+'" data-action="dash-axis" data-k="'+k+'" data-x="fecha">Fecha</button></div>';
   };
   var vs = function(k){ return ax[k]==='fecha' ? 'por fecha del reporte' : 'por profundidad (MD ft)'; };
-  html += chartCard('🧪','Peso del Lodo (MW)','Densidad reportada (ppg) '+vs('mw')+'.', axisToggle('mw'),'chart-mw', noData);
-  html += chartCard('🔬','Propiedades Reológicas','Valor reportado '+vs('prop')+'. Elige la propiedad:', chipRow('chip-props','dash-prop',props,STATE.dash.prop) + axisToggle('prop'),'chart-prop', noData);
+  html += chartCard('🧪','Peso del Lodo (MW)','Densidad reportada (ppg) '+vs('mw')+'.'+hasLimitsText('density'), axisToggle('mw'),'chart-mw', noData);
+  html += chartCard('🔬','Propiedades Reológicas','Valor reportado '+vs('prop')+'.'+hasLimitsText(STATE.dash.prop)+' Elige la propiedad:', chipRow('chip-props','dash-prop',props,STATE.dash.prop) + axisToggle('prop'),'chart-prop', noData);
   var prodSetToggle = '<div class="chip-select" id="chip-prodset"><span style="font-size:11.5px;font-weight:700;color:var(--text-faint);align-self:center;margin-right:4px;">Productos:</span>' +
     '<button class="chip-btn '+(['agua','aceite'].indexOf(STATE.dash.prodSet)<0?'active':'')+'" data-action="dash-prodset" data-x="todos">Todos</button>' +
     '<button class="chip-btn '+(STATE.dash.prodSet==='agua'?'active':'')+'" data-action="dash-prodset" data-x="agua">Base agua</button>' +
@@ -1198,10 +1264,11 @@ function chartTheme(){
   };
 }
 
-function depthLineChart(canvasId, key, recs, fid, xTitle, theme, money){
+function depthLineChart(canvasId, key, recs, fid, xTitle, theme, money, withLimits){
   var canvas = document.getElementById(canvasId);
   if(!canvas) return;
   var series = wellSeries(recs, fid, 'depth');
+  if(withLimits) series = addLimitSeries(series, recs, fid, 'depth');
   try{
     DASH_CHARTS[key] = new Chart(canvas, {
       type: 'line',
@@ -1215,12 +1282,12 @@ function depthLineChart(canvasId, key, recs, fid, xTitle, theme, money){
           y:{ type:'linear', reverse:true, title:{display:true, text:'Profundidad MD (ft)'}, grid:{color:theme.grid} }
         },
         plugins:{
-          legend:{ display: series.length>0, position:'bottom', labels:{ boxWidth:18, boxHeight:2, padding:12 } },
+          legend:{ display: series.length>0, position:'bottom', labels:{ boxWidth:18, boxHeight:2, padding:12, filter:function(it, d){ return !d.datasets[it.datasetIndex].isLower; } } },
           tooltip:{ callbacks:{
             title:function(items){ return items.length ? items[0].dataset.fullLabel : ''; },
             label:function(it){
               var val = money ? fmtUSD(it.parsed.x) : it.parsed.x.toLocaleString('es-CO');
-              return xTitle+': '+val+'  ·  MD '+it.parsed.y.toLocaleString('es-CO')+' ft';
+              return (it.dataset.limitKind ? it.dataset.limitKind : xTitle)+': '+val+'  ·  MD '+it.parsed.y.toLocaleString('es-CO')+' ft';
             }
           } }
         }
@@ -1229,10 +1296,11 @@ function depthLineChart(canvasId, key, recs, fid, xTitle, theme, money){
   }catch(e){ console.error(canvasId+' error', e); }
 }
 
-function timeLineChart(canvasId, key, recs, fid, yTitle, theme, mode, isMoney){
+function timeLineChart(canvasId, key, recs, fid, yTitle, theme, mode, isMoney, withLimits){
   var canvas = document.getElementById(canvasId);
   if(!canvas) return;
   var series = wellSeries(recs, fid, mode);
+  if(withLimits) series = addLimitSeries(series, recs, fid, mode);
   var money = function(v){ return '$'+Number(v).toLocaleString('es-CO'); };
   var plain = function(v){ return Number(v).toLocaleString('es-CO'); };
   try{
@@ -1248,12 +1316,12 @@ function timeLineChart(canvasId, key, recs, fid, yTitle, theme, mode, isMoney){
           y:{ type:'linear', beginAtZero:!!isMoney, title:{display:true, text:yTitle}, grid:{color:theme.grid}, ticks:{ callback: isMoney ? money : plain } }
         },
         plugins:{
-          legend:{ display: series.length>0, position:'bottom', labels:{ boxWidth:18, boxHeight:2, padding:12 } },
+          legend:{ display: series.length>0, position:'bottom', labels:{ boxWidth:18, boxHeight:2, padding:12, filter:function(it, d){ return !d.datasets[it.datasetIndex].isLower; } } },
           tooltip:{ callbacks:{
             title:function(items){ return items.length ? items[0].dataset.fullLabel : ''; },
             label:function(it){
               var p = it.raw || {};
-              return (mode==='dia' ? 'Día '+it.parsed.x+' ('+fmtDate(p.fecha)+')' : fmtDate(p.fecha)) + ': ' + (isMoney ? fmtUSD(it.parsed.y) : yTitle+' '+plain(it.parsed.y));
+              return (mode==='dia' ? 'Día '+it.parsed.x+' ('+fmtDate(p.fecha)+')' : fmtDate(p.fecha)) + ': ' + (isMoney ? fmtUSD(it.parsed.y) : (it.dataset.limitKind || yTitle)+' '+plain(it.parsed.y));
             }
           } }
         }
@@ -1330,8 +1398,9 @@ function renderDashboardCharts(){
   DASH_CHARTS = {};
   var recs = getRecordsForDashPozo();
   var plot = function(canvasId, key, fid, title){
-    if(STATE.dash.axis[key]==='fecha') timeLineChart(canvasId, key, recs, fid, title, theme, 'fecha', false);
-    else depthLineChart(canvasId, key, recs, fid, title, theme);
+    var lim = (key==='mw' || key==='prop');
+    if(STATE.dash.axis[key]==='fecha') timeLineChart(canvasId, key, recs, fid, title, theme, 'fecha', false, lim);
+    else depthLineChart(canvasId, key, recs, fid, title, theme, false, lim);
   };
   plot('chart-mw', 'mw', 'density', 'MW (ppg)');
   plot('chart-prop', 'prop', STATE.dash.prop, fieldLabel(STATE.dash.prop));
